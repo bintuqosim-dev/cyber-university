@@ -313,3 +313,28 @@ html[data-theme='light'] ::selection { background: rgb(37 99 235 / .2); }
 .prose-cyber .cf-out pre.muted { @apply opacity-60; }
 .prose-cyber .cf-hint { @apply px-4 py-2 text-sm text-gray-500; }
 .prose-cyber .cf-lang { @apply rounded-md bg-blue-600 px-3 py-1 text-xs font-semibold text-white; }
+
+/* ── Interaktiv vizualizatsiyalar: A12–A15 qo'shimchalari ───────────────── */
+.prose-cyber .viz-tabs { @apply mb-3 flex flex-wrap gap-1.5; }
+.prose-cyber .viz-tabs button { @apply rounded-md border border-gray-600 px-3 py-1.5 text-sm font-semibold text-fg transition-colors hover:bg-gray-800; }
+.prose-cyber .viz-tabs button.on { @apply border-blue-600 bg-blue-600 text-white; }
+.prose-cyber .viz-opts { @apply mb-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-fg; }
+.prose-cyber .viz-opts label { @apply flex items-center gap-2; }
+.prose-cyber .viz-opts input[type='number'] { @apply w-20 rounded-md border border-gray-600 bg-gray-950 px-2 py-1 text-fg; }
+.prose-cyber .viz-opts input[type='text'] { @apply w-64 max-w-full rounded-md border border-gray-600 bg-gray-950 px-2 py-1 font-mono text-fg; }
+.prose-cyber .viz-opts select { @apply rounded-md border border-gray-600 bg-gray-950 px-2 py-1 text-fg; }
+.prose-cyber .viz-opts input[type='checkbox'] { accent-color: #3b82f6; }
+.prose-cyber .viz-ops { @apply mb-3 flex flex-wrap gap-2; }
+.prose-cyber .viz-ops button { @apply rounded-md bg-blue-600 px-3 py-1.5 text-sm font-semibold text-white transition-colors hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-40; }
+.prose-cyber .viz-ops button.warn { @apply bg-red-600 hover:bg-red-500; }
+.prose-cyber .viz-ops button.alt { @apply border border-gray-500 bg-transparent text-fg hover:bg-gray-800; }
+.prose-cyber .viz-ops button.alt.on { @apply border-blue-600 bg-blue-600 text-white; }
+.prose-cyber .viz-ptrs { @apply my-2 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-fg; }
+.prose-cyber .viz-ptrs span { @apply inline-flex items-center gap-1.5; }
+.prose-cyber .viz-ptrs i { @apply inline-block h-2.5 w-2.5 rounded-full; }
+.prose-cyber .viz-code.wide { @apply text-xs md:w-80; }
+.prose-cyber .viz-code.wide li { @apply whitespace-pre; }
+.prose-cyber .viz-split > .viz-svg { @apply min-w-0 md:flex-1; }
+.prose-cyber .viz-two { @apply grid gap-3 md:grid-cols-2; }
+.prose-cyber .viz-log { @apply my-3 max-h-40 overflow-y-auto rounded-md border border-gray-700 bg-gray-950 px-3 py-2 font-mono text-xs text-fg; }
+.prose-cyber .viz-log div { @apply whitespace-pre-wrap py-0.5; }

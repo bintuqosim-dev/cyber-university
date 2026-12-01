@@ -31,6 +31,7 @@ export default function Navbar({ user }: { user: NavUser }) {
           <div className="hidden md:flex items-center gap-6">
             <Link href="/#courses" className="text-gray-400 hover:text-fg transition-colors text-sm">Fanlar</Link>
             <Link href="/practice" className="text-gray-400 hover:text-fg transition-colors text-sm">Amaliyot</Link>
+            <Link href="/projects" className="text-gray-400 hover:text-fg transition-colors text-sm">Loyihalar</Link>
             <ThemeToggle />
             {user ? (
               <>
@@ -76,6 +77,7 @@ export default function Navbar({ user }: { user: NavUser }) {
         <div className="md:hidden border-t border-gray-800 bg-gray-900 px-4 py-4 space-y-3">
           <Link href="/#courses" className="block text-gray-400 hover:text-fg py-2">Fanlar</Link>
           <Link href="/practice" className="block text-gray-400 hover:text-fg py-2">Amaliyot</Link>
+          <Link href="/projects" className="block text-gray-400 hover:text-fg py-2">Loyihalar</Link>
           {user ? (
             <>
               <Link href={user.role === 'teacher' ? '/dashboard/teacher' : '/dashboard/student'} className="block text-gray-400 hover:text-fg py-2">Panel</Link>
