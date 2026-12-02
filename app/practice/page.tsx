@@ -2,10 +2,13 @@ import Link from 'next/link'
 import { db } from '@/lib/db'
 import { getSession } from '@/lib/auth'
 import Navbar from '@/components/Navbar'
+import AssignmentsExplorer from '@/components/AssignmentsExplorer'
+import { getAssignmentsMeta, SUBJECTS } from '@/lib/assignments'
 import { Target, Filter } from 'lucide-react'
 
 export default async function PracticePage({ searchParams }: { searchParams: { difficulty?: string; course?: string } }) {
   const session = await getSession()
+  const assignments = await getAssignmentsMeta()
   const courses = (await db.getCourses()).sort((a, b) => a.order_num - b.order_num)
 
   let allProblems = await db.getProblems()
@@ -34,15 +37,21 @@ export default async function PracticePage({ searchParams }: { searchParams: { d
     <div className="min-h-screen bg-page">
       <Navbar user={session} />
       <div className="max-w-5xl mx-auto px-4 py-8">
-        <div className="flex items-center gap-3 mb-8">
+        <div className="flex items-center gap-3 mb-6">
           <div className="w-12 h-12 bg-gradient-to-br from-green-600 to-teal-500 rounded-xl flex items-center justify-center">
             <Target className="w-6 h-6 text-white" />
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-fg">Amaliyot Masalalari</h1>
-            <p className="text-gray-400 text-sm">LeetCode uslubidagi masalalar — online compiler bilan</p>
+            <h1 className="text-2xl font-bold text-fg">Amaliyot</h1>
+            <p className="text-gray-400 text-sm">Amaliy topshiriqlar (20 tadan variant) va online compiler mashqlari</p>
           </div>
         </div>
+
+        <h2 className="text-lg font-bold text-fg mb-3">Amaliy topshiriqlar</h2>
+        <AssignmentsExplorer meta={assignments} subjects={SUBJECTS} />
+
+        <h2 id="mashqlar" className="text-lg font-bold text-fg mb-1">Mashq masalalari</h2>
+        <p className="text-gray-400 text-sm mb-5">LeetCode uslubidagi masalalar — online compiler bilan</p>
 
         <div className="grid grid-cols-4 gap-3 mb-6">
           {[
