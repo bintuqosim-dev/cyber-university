@@ -220,6 +220,22 @@ body {
 .prose-cyber figure img { @apply mx-auto max-w-full h-auto rounded-xl border border-gray-700 bg-white; }
 .prose-cyber figcaption { @apply mt-2 text-sm text-gray-400 italic; }
 .prose-cyber blockquote { @apply border-l-4 border-blue-500 pl-4 my-4 text-gray-400 italic; }
+.prose-cyber .callout { @apply my-4 rounded-xl border-l-4 px-4 py-3 not-italic; }
+.prose-cyber .callout-title { @apply font-bold mb-1; }
+.prose-cyber .callout-body { @apply leading-relaxed; }
+.prose-cyber .callout-tag { @apply inline-block rounded-md px-2 py-0.5 mr-1 text-xs font-bold uppercase tracking-wide text-white; background:#2563eb; }
+.prose-cyber .callout-tarif { background: rgba(59,130,246,.12); border-color:#3b82f6; }
+.prose-cyber .callout-tarif .callout-title { color:#60a5fa; }
+.prose-cyber .callout-diqqat { background: rgba(239,68,68,.12); border-color:#ef4444; }
+.prose-cyber .callout-diqqat .callout-title { color:#f87171; }
+.prose-cyber .callout-maslahat { background: rgba(34,197,94,.12); border-color:#22c55e; }
+.prose-cyber .callout-maslahat .callout-title { color:#4ade80; }
+.prose-cyber .callout-eslab { background: rgba(245,158,11,.12); border-color:#f59e0b; }
+.prose-cyber .callout-eslab .callout-title { color:#fbbf24; }
+html[data-theme='light'] .prose-cyber .callout-tarif .callout-title { color:#1d4ed8; }
+html[data-theme='light'] .prose-cyber .callout-diqqat .callout-title { color:#b91c1c; }
+html[data-theme='light'] .prose-cyber .callout-maslahat .callout-title { color:#15803d; }
+html[data-theme='light'] .prose-cyber .callout-eslab .callout-title { color:#b45309; }
 .prose-cyber a { @apply text-blue-400 underline hover:text-blue-300; }
 .prose-cyber .table-wrap { @apply overflow-x-auto mb-4; }
 .prose-cyber th { @apply font-semibold; }

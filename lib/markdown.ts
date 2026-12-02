@@ -169,7 +169,22 @@ export function renderMarkdown(text: string): string {
     if (/^> /.test(L)) {
       const buf: string[] = []
       while (i < lines.length && /^> /.test(lines[i])) buf.push(lines[i++].slice(2))
-      out.push(`<blockquote>${inline(buf.join(' '))}</blockquote>`)
+      const text = buf.join(' ')
+      const lm = /^\*\*([^*]+)\*\*/.exec(text)
+      const label = lm ? lm[1].toLowerCase() : ''
+      let kind = ''
+      if (label.startsWith("ta'rif")) kind = 'tarif'
+      else if (label.startsWith('diqqat') || label.startsWith('ehtiyot')) kind = 'diqqat'
+      else if (label.startsWith('professional')) kind = 'maslahat'
+      else if (label.startsWith('eslab') || label.startsWith('yodda') || label.startsWith('muhim')) kind = 'eslab'
+      if (kind) {
+        const title = kind === 'tarif' ? lm![1].replace(/^ta'rif\.?\s*/i, '').trim() : lm![1].replace(/\.$/, '')
+        const rest = text.slice(lm![0].length).replace(/^\s*[—-]?\s*/, '')
+        const head = kind === 'tarif' ? `<div class="callout-title"><span class="callout-tag">Ta'rif</span> ${inline(title)}</div>` : `<div class="callout-title">${inline(lm![1])}</div>`
+        out.push(`<div class="callout callout-${kind}">${head}<div class="callout-body">${inline(rest)}</div></div>`)
+      } else {
+        out.push(`<blockquote>${inline(text)}</blockquote>`)
+      }
       continue
     }
 
